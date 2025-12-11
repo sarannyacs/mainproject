@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+
+<h2 class="mb-4 text-success">Top Eco Suggestions (Most Voted)</h2>
+
+<table class="table table-bordered table-striped shadow">
+    <thead class="table-success">
+        <tr>
+            <th>Rank</th>
+            <th>Title</th>
+            <th>Votes</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for s in suggestions %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ s.title }}</td>
+            <td>{{ s.votes }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

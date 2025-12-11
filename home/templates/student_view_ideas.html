@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-4">🌿 All Eco Suggestions</h2>
+
+  <div class="row">
+    {% for idea in ideas %}
+    <div class="col-md-4 mb-4">
+      <div class="card shadow">
+        <div class="card-body">
+          <h5 class="card-title">{{ idea.title }}</h5>
+          <p class="card-text">{{ idea.description|truncatechars:140 }}</p>
+
+          <p class="mb-1"><small class="text-muted">{{ idea.student.get_full_name|default:idea.student.username }}</small></p>
+          <p class="mb-1"><strong>Votes:</strong> {{ idea.votes }}</p>
+          <p class="mb-1">
+            <span class="badge 
+              {% if idea.status=='Approved' %}bg-info
+              {% elif idea.status=='Pending' %}bg-warning text-dark
+              {% elif idea.status=='Implemented' %}bg-success
+              {% else %}bg-danger{% endif %}">
+              {{ idea.status }}
+            </span>
+          </p>
+
+          <div class="d-grid gap-2">
+            <a href="{% url 'vote_suggestion' idea.id %}" class="btn btn-success btn-sm">Vote</a>
+            <a href="{% url 'suggestion_detail' idea.id %}" class="btn btn-outline-primary btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <p class="text-muted">No suggestions yet.</p>
+    {% endfor %}
+  </div>
+
+  {# Pagination controls (if using ListView) #}
+  {% if is_paginated %}
+  <nav>
+    <ul class="pagination">
+      {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+      {% endif %}
+      <li class="page-item disabled"><span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span></li>
+      {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

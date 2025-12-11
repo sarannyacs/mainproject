@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<style>
+
+    /* Background image full screen */
+    body {
+        background: url("{% static 'images/eco.avif' %}") no-repeat center center fixed;
+        background-size: cover;
+        overflow-x: hidden;
+        backdrop-filter: blur(2px);
+    }
+
+    /* Glassmorphism effect box */
+    .overlay-box {
+        background: rgba(255, 255, 255, 0.20);
+        padding: 35px;
+        border-radius: 20px;
+        margin-top: 40px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .card {
+        border-radius: 18px !important;
+        background: rgba(255,255,255,0.65) !important;
+        backdrop-filter: blur(6px);
+        transition: 0.3s;
+        border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 22px rgba(0,0,0,0.3);
+    }
+
+    h2, h4 {
+        font-weight: 700;
+        color: #1b5e20;
+    }
+
+    .btn {
+        font-size: 18px;
+        border-radius: 12px;
+        padding: 12px;
+        font-weight: 600;
+    }
+
+</style>
+
+<div class="container overlay-box">
+
+    <h2 class="text-center mb-4">🌿 Admin Dashboard</h2>
+
+    <div class="row">
+
+        <!-- Total Suggestions -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h3 class="text-success">{{ total_suggestions }}</h3>
+                    <p class="fw-bold text-dark">Total Suggestions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Suggestions -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h3 class="text-warning">{{ pending_count }}</h3>
+                    <p class="fw-bold text-dark">Pending</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Implemented Suggestions -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow">
+                <div class="card-body text-center">
+                    <h3 class="text-primary">{{ implemented_count }}</h3>
+                    <p class="fw-bold text-dark">Implemented</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Admin Options -->
+    <div class="card p-4 mt-4">
+        <h4 class="mb-3 text-dark">Admin Options</h4>
+
+        <a href="{% url 'suggestion_manage' %}" class="btn btn-success w-100 mb-3">
+            Manage Eco Suggestions
+        </a>
+
+        <a href="{% url 'leaderboard_admin' %}" class="btn btn-primary w-100 mb-3">
+            View Leaderboard
+        </a>
+
+        <a href="{% url 'announcement_admin' %}" class="btn btn-info w-100 mb-3">
+            Announcements
+        </a>
+
+        <a href="{% url 'logout_view' %}" class="btn btn-danger w-100">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
+

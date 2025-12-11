@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    body {
+        background: #e8f5e9;
+        background-size: cover;
+    }
+
+    .submit-box {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-top: 40px;
+        box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #1b5e20;
+    }
+
+    .btn-submit {
+        background: #2e7d32;
+        color: white;
+        font-size: 18px;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container">
+    <div class="submit-box">
+
+        <h2 class="text-center mb-3">🌱 Submit Your Eco Suggestion</h2>
+        <p class="text-center text-secondary mb-4">
+            Help make your campus greener by sharing your creative ideas!
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label class="form-label fw-bold">Suggestion Title</label>
+            <input type="text" name="title" class="form-control mb-3" placeholder="Enter eco-friendly idea title" required>
+
+            <label class="form-label fw-bold">Description</label>
+            <textarea name="description" rows="5" class="form-control mb-3" placeholder="Describe your suggestion in detail..." required></textarea>
+
+            <button type="submit" class="btn btn-submit w-100">
+                Submit Suggestion
+            </button>
+
+            {% if message %}
+            <div class="alert alert-success text-center mt-3">{{ message }}</div>
+            {% endif %}
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

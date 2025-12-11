@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}All Suggestions{% endblock %}
+{% block content %}
+
+<h2 class="mb-4">All Student Eco-Suggestions</h2>
+
+<div class="row">
+    {% for s in suggestions %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow p-3">
+
+            {% if s.image %}
+                <img src="{{ s.image.url }}" class="card-img-top mb-2" style="height: 180px; object-fit: cover;">
+            {% endif %}
+
+            <h5>{{ s.title }}</h5>
+            <p>{{ s.description|slice:":100" }}...</p>
+
+            <p><strong>Votes:</strong> {{ s.votes }}</p>
+
+            <a href="{% url 'vote_suggestion' s.id %}" class="btn btn-primary btn-sm">Vote</a>
+
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

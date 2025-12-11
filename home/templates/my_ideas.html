@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+    body {
+        background: #f1f8e9;
+    }
+
+    .idea-box {
+        background: white;
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .status-tag {
+        padding: 6px 12px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .Pending { background: #ffeb3b; }
+    .Approved { background: #66bb6a; color: white; }
+    .Implemented { background: #1e88e5; color: white; }
+    .Rejected { background: #e53935; color: white; }
+
+    h2 {
+        font-weight: 700;
+        color: #2e7d32;
+    }
+
+    .idea-title {
+        font-size: 20px;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">🌿 My Submitted Ideas</h2>
+
+    {% if my_ideas %}
+        {% for idea in my_ideas %}
+        <div class="idea-box">
+
+            <div class="idea-title">{{ idea.title }}</div>
+
+            <p>{{ idea.description }}</p>
+
+            <div class="d-flex justify-content-between mt-2">
+                <span class="status-tag {{ idea.status }}">
+                    {{ idea.status }}
+                </span>
+
+                <strong>Votes: {{ idea.votes }}</strong>
+            </div>
+
+            <hr>
+            <small class="text-muted">Submitted on: {{ idea.created_at|date:"M d, Y" }}</small>
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info text-center">
+            You haven't submitted any ideas yet!
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

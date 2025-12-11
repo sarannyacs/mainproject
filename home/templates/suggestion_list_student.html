@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<style>
+    body {
+        background: #f1f8e9;
+    }
+    .card {
+        border-radius: 15px;
+        transition: 0.2s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+</style>
+
+<div class="container mt-4">
+    <h2 class="text-center text-success mb-4">🌱 Student Suggestions</h2>
+
+    <div class="row">
+        {% for s in suggestions %}
+            <div class="col-md-4 mb-3">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h5 class="fw-bold">{{ s.user_name }}</h5>
+                        <p>{{ s.description }}</p>
+
+                        <span class="badge bg-primary">Votes: {{ s.votes }}</span>
+
+                        <a href="{% url 'vote_suggestion' s.id %}" class="btn btn-success btn-sm mt-2 w-100">
+                            👍 Vote
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

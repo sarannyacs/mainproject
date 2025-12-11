@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Submit Suggestion{% endblock %}
+{% block content %}
+
+<h2 class="mb-4">Submit Sustainability Idea</h2>
+
+<div class="card p-4 shadow">
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Title</label>
+        <input type="text" name="title" class="form-control mb-3" required>
+
+        <label>Description</label>
+        <textarea name="description" class="form-control mb-3" rows="4" required></textarea>
+
+        <label>Upload Image (optional)</label>
+        <input type="file" name="image" class="form-control mb-3">
+
+        <button class="btn btn-success w-100">Submit Suggestion</button>
+    </form>
+
+</div>
+
+{% endblock %}

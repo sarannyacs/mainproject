@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+{% load static %}
+
+<style>
+    body {
+        background: linear-gradient(to bottom right, #e8f5e9, #f1f8e9);
+    }
+
+    .form-box {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 18px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.15);
+        margin-top: 40px;
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #2e7d32;
+    }
+
+    .btn-primary {
+        border-radius: 12px;
+        padding: 10px;
+    }
+</style>
+
+<div class="container form-box">
+
+    <h2 class="text-center mb-4">📢 Add Announcement</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label class="form-label">Title</label>
+        <input type="text" name="title" class="form-control mb-3" required>
+
+        <label class="form-label">Description</label>
+        <textarea name="description" rows="4" class="form-control mb-3" required></textarea>
+
+        <button type="submit" class="btn btn-primary w-100">Post Announcement</button>
+    </form>
+
+</div>
+
+{% endblock %}
